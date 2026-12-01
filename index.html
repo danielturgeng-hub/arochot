@@ -1,0 +1,386 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>מזל טוב! ארוחות חמות ליולדת</title>
+<meta property="og:title" content="מזל טוב! ארוחות חמות ליולדת">
+<meta property="og:description" content="בוחרים יום וארוחה וכותבים מה מביאים. בלי הרשמה ובלי התחברות.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Heebo:wght@400;500;700&family=Rubik:wght@500;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE tender everyday: family and friends feeding a new mother, warm and calm
+   IDEA the meal rota taped to the fridge: one line per day, a box to write your name in
+   PICTURE the rota itself: day rows with lunch and dinner boxes, free ones invite a tap
+   COLOUR white ground, paprika band and accents, warm sand for filled boxes, eggplant for "yours"
+   TYPE Rubik 700 display + Heebo text
+   LAYOUT phone: band (title, household, address, progress) then the rota, then planned dishes; laptop: rota on the right, sticky info column on the left */
+:root{color-scheme:light;--bg:#ffffff;--ink:#2b1b14;--mute:#7a6457;--line:#efe2d8;--pap:#d24b25;--band:#d24b25;--sand:#fbefe5;--egg:#5b2a55;--card:#fff8f3;--ok:#2f7d4f}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]){color-scheme:dark;--bg:#17110d;--ink:#f5ebe3;--mute:#b9a597;--line:#352820;--pap:#ff8a5c;--band:#7d2c14;--sand:#2a1e17;--egg:#e7aee1;--card:#1f1611;--ok:#7fd3a0}}
+:root[data-theme=dark]{color-scheme:dark;--bg:#17110d;--ink:#f5ebe3;--mute:#b9a597;--line:#352820;--pap:#ff8a5c;--band:#7d2c14;--sand:#2a1e17;--egg:#e7aee1;--card:#1f1611;--ok:#7fd3a0}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.55 Heebo,"Segoe UI",Arial,sans-serif;overflow-x:clip}
+h1,h2,h3,.disp{font-family:Rubik,Heebo,Arial,sans-serif}
+button,input,textarea{font:inherit;color:inherit}
+.band{background:var(--band);color:#fff;padding:20px max(5vw,16px) 24px}
+.in{max-width:1120px;margin:0 auto}
+.top{display:flex;align-items:center;gap:14px}
+.top svg{flex:none}
+h1{font-size:clamp(30px,6vw,46px);line-height:1.05;letter-spacing:-.02em;margin:0;font-weight:700;text-wrap:balance}
+.hh{margin:4px 0 0;font-size:17px;opacity:.95}
+.info{display:flex;flex-wrap:wrap;align-items:center;gap:10px 18px;margin-top:16px}
+.addr{line-height:1.4}
+.addr b{display:block;font-size:18px}
+.waze{display:inline-flex;align-items:center;gap:8px;background:#fff;color:#a8391b;font-weight:700;text-decoration:none;border-radius:999px;padding:10px 18px;min-height:44px}
+.waze:focus-visible,.btn:focus-visible,.slot:focus-visible,.chip input:focus-visible+span{outline:3px solid var(--egg);outline-offset:2px}
+.prog{margin-top:18px;display:grid;gap:8px;max-width:560px}
+.prog p{margin:0;font-weight:500}
+.bar{height:10px;background:rgba(255,255,255,.28);border-radius:99px;overflow:hidden}
+.bar i{display:block;height:100%;background:#fff;border-radius:99px;transition:width .5s}
+.next{justify-self:start;background:transparent;border:2px solid rgba(255,255,255,.8);color:#fff;border-radius:999px;padding:8px 16px;min-height:44px;cursor:pointer;font-weight:500}
+.adm{margin-top:14px;display:flex;flex-wrap:wrap;gap:10px;align-items:center;font-size:15px}
+.adm button{background:#fff;color:#a8391b;border:0;border-radius:999px;padding:8px 16px;min-height:40px;font-weight:700;cursor:pointer}
+.demo{background:var(--egg);color:var(--bg);padding:10px max(5vw,16px);font-size:15px}
+.demo .in{display:flex;flex-wrap:wrap;gap:8px 16px;align-items:center}
+.demo button{background:transparent;color:inherit;border:1.5px solid currentColor;border-radius:999px;padding:4px 12px;cursor:pointer}
+.main{display:grid;gap:28px;padding:18px max(5vw,16px) 48px}
+@media (min-width:900px){.main{grid-template-columns:minmax(0,1fr) 330px;gap:40px}.side{position:sticky;top:16px;align-self:start}}
+.live{font-size:14px;color:var(--mute);display:flex;align-items:center;gap:8px;margin:0 0 6px}
+.live i{width:9px;height:9px;border-radius:50%;background:var(--mute);display:inline-block}
+.live.on i{background:var(--ok)}
+.day{padding:16px 0;border-bottom:1px solid var(--line)}
+.dh{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 10px;margin-bottom:10px}
+.dh h3{margin:0;font-size:21px;font-weight:700}
+.dh .dt{font-weight:500}
+.dh .hd{color:var(--mute);font-size:15px}
+.pill{font-size:13px;font-weight:700;border-radius:999px;padding:2px 10px;background:var(--sand);color:var(--egg);white-space:nowrap}
+.pill.today{background:var(--pap);color:#fff}
+.slots{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+@media (min-width:600px){.day{display:grid;grid-template-columns:150px minmax(0,1fr);gap:14px}.dh{display:block;margin:0}.dh>*{display:block}.dh .pill{display:inline-block;margin-top:6px}}
+.slot{display:flex;flex-direction:column;align-items:flex-start;gap:2px;text-align:start;border-radius:14px;padding:12px 14px;min-height:96px;width:100%}
+.slot.wide{grid-column:1/-1}
+.lab{font-size:13px;font-weight:700;color:var(--mute)}
+.free{background:transparent;border:2px dashed var(--pap);color:var(--pap);cursor:pointer}
+.free .cta{font-family:Rubik,Heebo,sans-serif;font-weight:700;font-size:18px;margin-top:auto}
+.free:hover{background:var(--card)}
+.free:disabled{border-color:var(--line);color:var(--mute);cursor:default;background:transparent}
+.taken{background:var(--sand);border:2px solid transparent}
+button.taken{cursor:pointer}
+.taken.mine{border-color:var(--egg)}
+.who{font-size:17px}
+.dish{line-height:1.35;overflow-wrap:anywhere}
+.when{font-size:14px;color:var(--mute)}
+.tag{font-size:13px;font-weight:700;color:var(--egg);margin-top:4px}
+.shab{color:var(--mute)}
+.shab .closed{margin:0;padding:10px 14px;border-radius:14px;background:var(--card)}
+details.past{border-bottom:1px solid var(--line);padding:8px 0}
+details.past summary{cursor:pointer;color:var(--mute);min-height:44px;display:flex;align-items:center}
+details.past .day{opacity:.75}
+.msg{padding:28px 0;color:var(--mute)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px;margin-bottom:16px}
+.card h2{margin:0 0 10px;font-size:20px}
+.card p{margin:0}
+.plan{list-style:none;margin:0;padding:0}
+.plan li{display:flex;justify-content:space-between;gap:12px;padding:8px 0;border-top:1px solid var(--line)}
+.plan li:first-child{border-top:0}
+.plan b{font-weight:500;overflow-wrap:anywhere}
+.plan span{color:var(--mute);font-size:14px;white-space:nowrap}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;background:var(--pap);color:#fff;border:0;border-radius:999px;padding:10px 20px;min-height:46px;font-weight:700;text-decoration:none;cursor:pointer}
+.ghost{background:transparent;color:var(--ink);border:1.5px solid var(--line)}
+body.fm .band,body.fm .main,body.fm .demo{display:none!important}
+.fview{max-width:560px;margin:0 auto;padding:10px max(5vw,16px) 56px}
+.back{display:inline-flex;align-items:center;gap:6px;background:transparent;border:0;color:var(--pap);font-weight:700;min-height:44px;padding:0;cursor:pointer;font-size:16px}
+.sheet{padding:6px 0 0;display:grid;gap:8px}
+.sheet h2{margin:0 0 6px;font-size:28px;line-height:1.1;letter-spacing:-.01em}
+.sheet label,.sheet legend{font-weight:700;font-size:15px}
+.sheet input:not([type=radio]),.sheet textarea{width:100%;font-size:16px;padding:11px 12px;border:1.5px solid var(--line);border-radius:12px;background:var(--card)}
+.sheet input:focus,.sheet textarea:focus{outline:2px solid var(--pap);border-color:transparent}
+.sheet fieldset{border:0;padding:0;margin:4px 0 0}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:6px}
+.chip input{position:absolute;opacity:0;width:1px;height:1px}
+.chip span{display:inline-flex;align-items:center;min-height:42px;padding:6px 16px;border:1.5px solid var(--line);border-radius:999px;cursor:pointer;background:var(--card)}
+.chip input:checked+span{background:var(--pap);border-color:var(--pap);color:#fff;font-weight:700}
+.near{font-size:14px;color:var(--mute);background:var(--sand);border-radius:12px;padding:8px 12px}
+.near:empty{display:none}
+.row{display:flex;flex-wrap:wrap;gap:10px;margin-top:10px}
+.err{color:#c0392b;font-weight:700;margin:0}
+.err:empty{display:none}
+.del{background:transparent;border:0;color:#c0392b;font-weight:700;padding:10px 0;min-height:44px;cursor:pointer;justify-self:start}
+.toast{position:fixed;inset-inline:0;bottom:18px;margin:auto;width:max-content;max-width:calc(100% - 32px);background:var(--ink);color:var(--bg);padding:12px 20px;border-radius:999px;font-weight:700;opacity:0;transform:translateY(12px);transition:.25s;pointer-events:none;z-index:9}
+.toast.show{opacity:1;transform:none}
+.steam{animation:rise 3.2s ease-in-out infinite}
+.steam:nth-child(2){animation-delay:.8s}.steam:nth-child(3){animation-delay:1.6s}
+@keyframes rise{0%,100%{opacity:.25;transform:translateY(2px)}50%{opacity:.85;transform:translateY(-2px)}}
+@media (prefers-reduced-motion:reduce){.steam{animation:none}.bar i,.toast{transition:none}}
+</style>
+</head>
+<body>
+<div class="demo" id="demo" hidden><div class="in"><span>תצוגה לדוגמה: השמות והארוחות כאן הם דוגמה בלבד ולא נשמרים.</span><button type="button" id="demoAdm">להציג כמו שהמנהל רואה</button></div></div>
+<header class="band">
+ <div class="in">
+  <div class="top">
+   <svg width="58" height="58" viewBox="0 0 64 64" aria-hidden="true"><g fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round"><path class="steam" d="M23 18c-3-3.5 3-5.5 0-9.5"/><path class="steam" d="M32 18c-3-3.5 3-5.5 0-9.5"/><path class="steam" d="M41 18c-3-3.5 3-5.5 0-9.5"/></g><rect x="27" y="21" width="10" height="5" rx="2.5" fill="#fff"/><rect x="7" y="26" width="50" height="6" rx="3" fill="#fff"/><path d="M11 32h42v12a12 12 0 0 1-12 12H23a12 12 0 0 1-12-12z" fill="#fff"/><path d="M11 32h42v5H11z" fill="#000" opacity=".08"/><path d="M5 38h6M53 38h6" stroke="#fff" stroke-width="4" stroke-linecap="round"/></svg>
+   <div><h1 id="title">מזל טוב! ארוחות חמות ליולדת</h1><p class="hh" id="hh"></p></div>
+  </div>
+  <div class="info" id="info"></div>
+  <div class="prog" id="prog"></div>
+  <div class="adm" id="adm" hidden><span>מצב ניהול: אפשר לערוך ולהסיר כל שיבוץ.</span><button type="button" id="setBtn">הגדרות הלוח</button></div>
+ </div>
+</header>
+<main class="main in">
+ <section aria-label="ימים וארוחות">
+  <p class="live" id="live"><i></i><span>מתחבר…</span></p>
+  <div id="rota"><p class="msg">טוען את הלוח…</p></div>
+ </section>
+ <aside class="side">
+  <div class="card" id="notesCard" hidden><h2>חשוב לדעת</h2><p id="notes"></p></div>
+  <div class="card"><h2>מה כבר מתוכנן</h2><ul class="plan" id="plan"></ul></div>
+  <div class="card"><h2>להפיץ את הלוח</h2><p style="margin-bottom:12px">כל מי שמקבל את הקישור יכול לבחור ארוחה: כותבים שם ומה מביאים, וזהו. בלי אפליקציה, בלי סיסמה ובלי שום התחברות.</p><a class="btn" id="share" target="_blank" rel="noopener">לשלוח בוואטסאפ</a></div>
+ </aside>
+</main>
+
+<section class="fview" id="dlg" hidden aria-labelledby="dt">
+ <button type="button" class="back" id="fb">→ חזרה ללוח</button>
+ <form class="sheet" id="f" novalidate>
+  <h2 id="dt"></h2>
+  <label for="fn">השם שלכם</label>
+  <input id="fn" maxlength="60" autocomplete="name" placeholder="לדוגמה: רחלי ואבי כהן">
+  <label for="fd">מה מביאים?</label>
+  <textarea id="fd" rows="2" maxlength="200" placeholder="לדוגמה: שניצל, אורז וסלט"></textarea>
+  <div class="near" id="near"></div>
+  <fieldset><legend>מתי בערך תגיעו?</legend><div class="chips" id="fw"></div></fieldset>
+  <label for="fh">שעה משוערת (לא חובה)</label>
+  <input id="fh" type="time">
+  <p class="err" id="ferr" role="alert"></p>
+  <div class="row"><button type="submit" class="btn" id="fs">לשבץ אותי</button><button type="button" class="btn ghost" id="fc">ביטול</button></div>
+  <button type="button" class="del" id="fx" hidden>להסיר את השיבוץ</button>
+ </form>
+</section>
+
+<section class="fview" id="sdlg" hidden aria-labelledby="st">
+ <button type="button" class="back" id="sb">→ חזרה ללוח</button>
+ <form class="sheet" id="sf" novalidate>
+  <h2 id="st">הגדרות הלוח</h2>
+  <label for="s_title">כותרת</label><input id="s_title" maxlength="80">
+  <label for="s_hh">מי בבית</label><input id="s_hh" maxlength="120">
+  <label for="s_addr">כתובת (לניווט)</label><input id="s_addr" maxlength="120">
+  <label for="s_ent">כניסה ודירה</label><input id="s_ent" maxlength="120">
+  <label for="s_waze">קישור Waze (לא חובה)</label><input id="s_waze" maxlength="400" dir="ltr">
+  <label for="s_notes">חשוב לדעת</label><textarea id="s_notes" rows="3" maxlength="600"></textarea>
+  <label for="s_start">מתאריך</label><input id="s_start" type="date">
+  <label for="s_end">עד תאריך</label><input id="s_end" type="date">
+  <p class="err" id="serr" role="alert"></p>
+  <div class="row"><button type="submit" class="btn">שמירה</button><button type="button" class="btn ghost" id="sc">ביטול</button></div>
+ </form>
+</section>
+<div class="toast" id="toast" role="status"></div>
+
+<script>
+{
+const FB = {apiKey:"AIzaSyA6tAU5PBpBrhtRLZ84g7DHGJrEKICDLUs",authDomain:"hasaot-tt.firebaseapp.com",projectId:"hasaot-tt",storageBucket:"hasaot-tt.firebasestorage.app",messagingSenderId:"556408210212",appId:"1:556408210212:web:14f317165c3fa7887ea9b1"};
+const BOARD = 'yoledet';
+const DEMO = !FB;
+const SEED = {};
+const SLOTS = {a:'ארוחת צהריים', b:'ארוחת ערב', f:'שישי בבוקר'};
+const WHEN = ['בוקר','צהריים','אחר הצהריים','ערב'];
+const WHENP = {'בוקר':'בבוקר','צהריים':'בצהריים','אחר הצהריים':'אחר הצהריים','ערב':'בערב'};
+const DAYN = ['ראשון','שני','שלישי','רביעי','חמישי','שישי','שבת'];
+const DAYS = ['א׳','ב׳','ג׳','ד׳','ה׳','ו׳','ש׳'];
+const ORD = ['ראשון','שני','שלישי','רביעי','חמישי','שישי','שביעי','שמיני'];
+const $ = id => document.getElementById(id);
+const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const ls = {get(k){try{return localStorage.getItem(k)}catch(e){return null}}, set(k,v){try{localStorage.setItem(k,v)}catch(e){}}};
+const rid = () => Array.from(crypto.getRandomValues(new Uint8Array(12)), x => x.toString(16).padStart(2,'0')).join('');
+let me = ls.get('mt_me'); if (!me) { me = rid(); ls.set('mt_me', me); }
+const params = new URLSearchParams(location.search);
+const adminKey = params.get('admin');
+let board = null, meals = {}, isAdmin = false, gotBoard = false, gotMeals = false, store = {};
+
+const pad = n => String(n).padStart(2,'0');
+const iso = d => d.getUTCFullYear() + '-' + pad(d.getUTCMonth()+1) + '-' + pad(d.getUTCDate());
+const fromIso = s => { const [y,m,d] = String(s).split('-').map(Number); return new Date(Date.UTC(y, m-1, d, 12)); };
+const addDays = (s, n) => iso(new Date(fromIso(s).getTime() + n*864e5));
+const todayIso = () => { const n = new Date(); return n.getFullYear() + '-' + pad(n.getMonth()+1) + '-' + pad(n.getDate()); };
+const wday = s => fromIso(s).getUTCDay();
+const short = s => { const d = fromIso(s); return d.getUTCDate() + '.' + (d.getUTCMonth()+1); };
+const slotsFor = s => wday(s) === 6 ? [] : wday(s) === 5 ? ['f'] : ['a','b'];
+const validDate = s => /^\d{4}-\d{2}-\d{2}$/.test(String(s || ''));
+function dayList() {
+  if (!board || !validDate(board.start) || !validDate(board.end)) return [];
+  const out = []; let d = board.start;
+  while (d <= board.end && out.length < 90) { out.push(d); d = addDays(d, 1); }
+  return out;
+}
+let hfmt = null; try { hfmt = new Intl.DateTimeFormat('he-IL-u-ca-hebrew', {day:'numeric', month:'long', timeZone:'UTC'}); } catch (e) {}
+const L1 = 'אבגדהוזחט', L10 = 'יכל';
+function gem(n) { if (n === 15) return 'ט״ו'; if (n === 16) return 'ט״ז'; const s = (n >= 10 ? L10[Math.floor(n/10)-1] : '') + (n % 10 ? L1[n%10-1] : ''); return s.length > 1 ? s.slice(0,-1) + '״' + s.slice(-1) : s + '׳'; }
+function heb(s) {
+  if (!hfmt) return null;
+  try { const p = hfmt.formatToParts(fromIso(s)); const d = +(p.find(x => x.type === 'day') || {}).value; const m = (p.find(x => x.type === 'month') || {}).value; return d && m ? {d, m, txt: gem(d) + ' ב' + m} : null; } catch (e) { return null; }
+}
+function candle(s) {
+  for (let i = -9; i <= 1; i++) { const h = heb(addDays(s, i)); if (h && h.m === 'כסלו' && h.d === 25) { const n = 2 - i; return n >= 1 && n <= 8 ? n : 0; } }
+  return 0;
+}
+const whenTxt = m => (WHENP[m.when] || m.when || '') + (m.hour ? ', בסביבות ' + m.hour : '');
+
+function slotHtml(day, k, past) {
+  const id = day + '_' + k, m = meals[id], wide = k === 'f' ? ' wide' : '';
+  if (!m) {
+    if (past && !isAdmin) return `<div class="slot free${wide}" style="border-style:dotted;color:var(--mute);border-color:var(--line);cursor:default"><span class="lab">${SLOTS[k]}</span><span class="cta" style="font-size:15px">לא שובץ</span></div>`;
+    return `<button type="button" class="slot free${wide}" data-id="${id}"><span class="lab">${SLOTS[k]}</span><span class="cta">פנוי · לשבץ</span></button>`;
+  }
+  const mine = m.owner === me, can = isAdmin || (mine && !past), tag = can ? 'button type="button"' : 'div', end = can ? 'button' : 'div';
+  const note = mine && !past ? '<span class="tag">שלך · לעריכה</span>' : isAdmin ? '<span class="tag">ניהול · לעריכה</span>' : '';
+  return `<${tag} class="slot taken${mine ? ' mine' : ''}${wide}"${can ? ` data-id="${id}"` : ''}><span class="lab">${SLOTS[k]}</span><b class="who">${esc(m.name)}</b><span class="dish">${esc(m.dish)}</span><span class="when">מגיעים ${esc(whenTxt(m))}</span>${note}</${end}>`;
+}
+function dayHtml(s, today) {
+  const w = wday(s), h = heb(s), c = candle(s), past = s < today;
+  const pills = (s === today ? '<span class="pill today">היום</span> ' : '') + (c ? `<span class="pill">חנוכה · נר ${ORD[c-1]} בערב</span>` : '');
+  const head = `<div class="dh"><h3>${DAYN[w]}</h3><span class="dt">${short(s)}</span>${h ? `<span class="hd">${h.txt}</span>` : ''}${pills}</div>`;
+  if (w === 6) return `<div class="day shab">${head}<p class="closed">שבת, בלי משלוחים. שבת שלום.</p></div>`;
+  return `<div class="day">${head}<div class="slots">${slotsFor(s).map(k => slotHtml(s, k, past)).join('')}</div></div>`;
+}
+function render() {
+  if (DEMO || gotBoard) {
+    if (!board) { $('rota').innerHTML = `<p class="msg">${adminKey ? 'הלוח עוד לא הוגדר. לחצו על "הגדרות הלוח" כדי להתחיל.' : 'הלוח עוד בהקמה. נסו שוב בעוד כמה דקות.'}</p>`; $('adm').hidden = !adminKey; return; }
+  } else return;
+  const B = board, today = todayIso(), days = dayList();
+  document.title = B.title || 'לוח ארוחות ליולדת';
+  $('title').textContent = B.title || 'לוח ארוחות ליולדת';
+  $('hh').textContent = B.hh || '';
+  const wz = (B.waze && /^https:\/\//.test(B.waze)) ? B.waze : (B.addr ? 'https://waze.com/ul?q=' + encodeURIComponent(B.addr) + '&navigate=yes' : '');
+  $('info').innerHTML = (B.addr ? `<div class="addr"><b>${esc(B.addr)}</b>${esc(B.ent || '')}</div>` : '') + (wz ? `<a class="waze" href="${esc(wz)}" target="_blank" rel="noopener"><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a7 7 0 0 0-7 7c0 5 7 13 7 13s7-8 7-13a7 7 0 0 0-7-7zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5z" fill="currentColor"/></svg>ניווט ב-Waze</a>` : '');
+  $('notesCard').hidden = !B.notes; $('notes').textContent = B.notes || '';
+  const open = [], fut = []; let total = 0, taken = 0;
+  days.forEach(s => slotsFor(s).forEach(k => { total++; if (meals[s+'_'+k]) taken++; else if (s >= today) open.push(s+'_'+k); }));
+  const pct = total ? Math.round(taken / total * 100) : 0;
+  const nx = open[0];
+  $('prog').innerHTML = `<p>שובצו ${taken} מתוך ${total} ארוחות${total - taken ? ` · נשארו ${total - taken} פנויות` : ' · הכל מלא, תודה!'}</p><div class="bar"><i style="width:${pct}%"></i></div>` + (nx ? `<button type="button" class="next" data-id="${nx}">הפנויה הקרובה: יום ${DAYS[wday(nx.split('_')[0])]}, ${SLOTS[nx.split('_')[1]]}</button>` : '');
+  const pastDays = days.filter(s => s < today), nowDays = days.filter(s => s >= today);
+  $('rota').innerHTML = (pastDays.length ? `<details class="past"><summary>ימים שעברו (${pastDays.length})</summary>${pastDays.map(s => dayHtml(s, today)).join('')}</details>` : '') + (nowDays.length ? nowDays.map(s => dayHtml(s, today)).join('') : '<p class="msg">תקופת הלוח הסתיימה. תודה לכל מי שהביא!</p>');
+  const plan = Object.keys(meals).filter(id => meals[id] && meals[id].day >= today).sort();
+  $('plan').innerHTML = plan.length ? plan.map(id => { const m = meals[id]; return `<li><b>${esc(m.dish)}</b><span>${DAYS[wday(m.day)]} ${short(m.day)} · ${m.slot === 'a' ? 'צהריים' : m.slot === 'b' ? 'ערב' : 'שישי'}</span></li>`; }).join('') : '<li><b>עוד לא נרשמו ארוחות. אפשר להיות הראשונים.</b></li>';
+  const url = location.origin + location.pathname;
+  $('share').href = 'https://wa.me/?text=' + encodeURIComponent((B.title || 'לוח ארוחות ליולדת') + '\nבוחרים יום וארוחה וכותבים מה מביאים:\n' + url);
+  $('adm').hidden = !isAdmin;
+}
+
+let cur = null, armed = false;
+function openSheet(id) {
+  const [day, k] = id.split('_'); const m = meals[id];
+  if (!day || !SLOTS[k]) return;
+  if (m && !(isAdmin || m.owner === me)) { toast('מישהו כבר נרשם לארוחה הזו'); return; }
+  cur = id; armed = false;
+  $('dt').textContent = `${DAYN[wday(day)]} ${short(day)} · ${SLOTS[k]}`;
+  $('fn').value = m ? m.name : (ls.get('mt_name') || '');
+  $('fd').value = m ? m.dish : '';
+  $('fh').value = m && m.hour ? m.hour : '';
+  const opts = k === 'f' ? ['בוקר'] : WHEN, def = m && opts.includes(m.when) ? m.when : (k === 'a' ? 'צהריים' : k === 'b' ? 'ערב' : 'בוקר');
+  $('fw').innerHTML = opts.map((w, i) => `<label class="chip"><input type="radio" name="w" id="w${i}" value="${w}"${w === def ? ' checked' : ''}><span>${w}</span></label>`).join('');
+  const near = Object.keys(meals).filter(x => x !== id && meals[x] && Math.abs(fromIso(meals[x].day) - fromIso(day)) <= 3*864e5).sort();
+  $('near').textContent = near.length ? 'בימים הסמוכים כבר מתוכנן: ' + near.map(x => `${meals[x].dish} (${DAYS[wday(meals[x].day)]})`).join(' · ') : '';
+  $('fs').textContent = m ? 'שמירת השינויים' : 'לשבץ אותי';
+  $('fx').hidden = !m; $('fx').textContent = 'להסיר את השיבוץ';
+  $('ferr').textContent = '';
+  showView('dlg');
+}
+async function save(e) {
+  e.preventDefault();
+  const name = $('fn').value.trim(), dish = $('fd').value.trim(), w = (document.querySelector('#fw input:checked') || {}).value, hour = $('fh').value || '';
+  if (!name) return $('ferr').textContent = 'כתבו את השם שלכם';
+  if (!dish) return $('ferr').textContent = 'כתבו מה אתם מביאים';
+  if (!w) return $('ferr').textContent = 'בחרו בערך מתי תגיעו';
+  const [day, k] = cur.split('_'), ex = meals[cur];
+  const data = {name: name.slice(0,60), dish: dish.slice(0,200), when: w, hour: hour.slice(0,5), day, slot: k, owner: ex ? ex.owner : me, ts: Date.now()};
+  $('fs').disabled = true;
+  try { await store.claim(cur, data); ls.set('mt_name', name); closeView(); toast(ex ? 'השינויים נשמרו' : 'נשמר. תודה רבה!'); }
+  catch (err) { $('ferr').textContent = err && err.message === 'taken' ? 'מישהו נרשם לארוחה הזו ממש עכשיו. בחרו ארוחה אחרת.' : 'השמירה לא הצליחה. בדקו את החיבור ונסו שוב.'; }
+  finally { $('fs').disabled = false; }
+}
+async function del() {
+  if (!armed) { armed = true; $('fx').textContent = 'בטוח? לחצו שוב כדי להסיר'; return; }
+  try { await store.remove(cur); closeView(); toast('השיבוץ הוסר'); }
+  catch (e) { $('ferr').textContent = 'ההסרה לא הצליחה. נסו שוב.'; }
+}
+const SF = ['title','hh','addr','ent','waze','notes','start','end'];
+function openSettings() { const B = board || {}; SF.forEach(k => $('s_' + k).value = B[k] || ''); $('serr').textContent = ''; showView('sdlg'); }
+async function saveSettings(e) {
+  e.preventDefault(); const b = {}; SF.forEach(k => b[k] = $('s_' + k).value.trim());
+  if (!validDate(b.start) || !validDate(b.end) || b.end < b.start) return $('serr').textContent = 'בדקו את התאריכים';
+  if (b.waze && !/^https:\/\//.test(b.waze)) return $('serr').textContent = 'קישור Waze צריך להתחיל ב-https://';
+  try { await store.saveBoard(b); closeView(); toast('ההגדרות נשמרו'); } catch (err) { $('serr').textContent = 'השמירה לא הצליחה'; }
+}
+let tt = 0;
+function toast(t) { const el = $('toast'); el.textContent = t; el.classList.add('show'); clearTimeout(tt); tt = setTimeout(() => el.classList.remove('show'), 2600); }
+function live(on, t) { $('live').className = 'live' + (on ? ' on' : ''); $('live').lastElementChild.textContent = t; }
+async function sha(s) { const b = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(s)); return Array.from(new Uint8Array(b), x => x.toString(16).padStart(2,'0')).join(''); }
+async function checkAdmin() { if (!adminKey || !crypto.subtle) return; const h = await sha(adminKey); const was = isAdmin; isAdmin = board ? board.ah === h : false; if (was !== isAdmin) render(); }
+
+document.addEventListener('click', e => { const b = e.target.closest('[data-id]'); if (b && !b.disabled) openSheet(b.dataset.id); });
+$('f').addEventListener('submit', save);
+$('fc').addEventListener('click', () => closeView());
+$('fx').addEventListener('click', del);
+$('setBtn').addEventListener('click', openSettings);
+$('sf').addEventListener('submit', saveSettings);
+$('sc').addEventListener('click', () => closeView());
+$('fb').addEventListener('click', () => closeView());
+$('sb').addEventListener('click', () => closeView());
+let openV = null, savedY = 0;
+try { history.scrollRestoration = 'manual'; } catch (e) {}
+function showView(id) {
+  if (!openV) savedY = window.scrollY;
+  ['dlg','sdlg'].forEach(v => $(v).hidden = v !== id);
+  try { if (!(history.state && history.state.mt)) history.pushState({mt: 1}, ''); } catch (e) {}
+  openV = id; document.body.classList.add('fm'); window.scrollTo(0, 0);
+}
+function hideView() {
+  if (!openV) return;
+  $(openV).hidden = true; openV = null; document.body.classList.remove('fm');
+  const y = savedY; window.scrollTo(0, y); requestAnimationFrame(() => window.scrollTo(0, y));
+}
+function closeView() {
+  let back = false; try { back = !!(history.state && history.state.mt); } catch (e) {}
+  if (back) history.back(); else hideView();
+}
+window.addEventListener('popstate', hideView);
+
+function loadScript(src) { return new Promise((res, rej) => { const s = document.createElement('script'); s.src = src; s.onload = res; s.onerror = () => rej(new Error('load')); document.head.appendChild(s); }); }
+async function startLive() {
+  const timer = setTimeout(() => { if (!gotMeals) { $('rota').innerHTML = '<p class="msg">הלוח לא נטען. בדקו את החיבור לאינטרנט ורעננו את הדף.</p>'; live(false, 'אין חיבור'); } }, 12000);
+  try {
+    const V = '10.12.2';
+    await loadScript(`https://www.gstatic.com/firebasejs/${V}/firebase-app-compat.js`);
+    await loadScript(`https://www.gstatic.com/firebasejs/${V}/firebase-firestore-compat.js`);
+    firebase.initializeApp(FB);
+    const db = firebase.firestore(), bref = db.collection('boards').doc(BOARD), col = bref.collection('meals');
+    const fail = () => live(false, 'אין חיבור, מנסה שוב…');
+    bref.onSnapshot(s => { board = s.exists ? s.data() : null; gotBoard = true; checkAdmin(); render(); }, fail);
+    col.onSnapshot(q => { meals = {}; q.forEach(d => { meals[d.id] = d.data(); }); gotMeals = true; clearTimeout(timer); live(true, 'מתעדכן אוטומטית'); render(); }, fail);
+    store.claim = async (id, data) => { const ref = col.doc(id); await db.runTransaction(async t => { const s = await t.get(ref); if (s.exists && s.data().owner !== me && !isAdmin) throw new Error('taken'); t.set(ref, data); }); };
+    store.remove = id => col.doc(id).delete();
+    store.saveBoard = async b => { if (!board && adminKey) b.ah = await sha(adminKey); await bref.set(b, {merge: true}); };
+  } catch (e) { clearTimeout(timer); $('rota').innerHTML = '<p class="msg">הלוח לא נטען. רעננו את הדף.</p>'; live(false, 'אין חיבור'); }
+}
+function startDemo() {
+  $('demo').hidden = false;
+  board = Object.assign({}, SEED);
+  const s = board.start;
+  const ex = [[s,'b','משפחת כהן','שניצל, פירה וסלט ירקות','ערב','18:30','x'],[addDays(s,1),'a','רחלי לוי','מרק עוף עם קניידלך ואורז','צהריים','','x'],[addDays(s,2),'f','סבתא ציפי','חלות, קוגל ועוגת שמרים לשבת','בוקר','10:00','x'],[addDays(s,5),'b','אבי ונועה','פשטידת ירקות ולזניה','ערב','19:00',me],[addDays(s,6),'a','דבורה מהבניין','קציצות ברוטב עם פתיתים','צהריים','12:30','x']];
+  ex.forEach(([d,k,name,dish,when,hour,owner]) => { meals[d+'_'+k] = {name, dish, when, hour, day: d, slot: k, owner, ts: 0}; });
+  store.claim = async (id, data) => { const m = meals[id]; if (m && m.owner !== me && !isAdmin) throw new Error('taken'); meals[id] = data; render(); };
+  store.remove = async id => { delete meals[id]; render(); };
+  store.saveBoard = async b => { board = Object.assign({}, board, b); render(); };
+  $('demoAdm').addEventListener('click', () => { isAdmin = !isAdmin; $('demoAdm').textContent = isAdmin ? 'להציג כמו שכולם רואים' : 'להציג כמו שהמנהל רואה'; render(); });
+  live(true, 'תצוגה לדוגמה');
+  render();
+}
+if (DEMO) startDemo(); else startLive();
+}
+</script>
+</body>
+</html>
