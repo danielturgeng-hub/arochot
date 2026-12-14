@@ -113,6 +113,13 @@ body.fm .band,body.fm .main,body.fm .demo{display:none!important}
 .del{background:transparent;border:0;color:#c0392b;font-weight:700;padding:10px 0;min-height:44px;cursor:pointer;justify-self:start}
 .toast{position:fixed;inset-inline:0;bottom:18px;margin:auto;width:max-content;max-width:calc(100% - 32px);background:var(--ink);color:var(--bg);padding:12px 20px;border-radius:999px;font-weight:700;opacity:0;transform:translateY(12px);transition:.25s;pointer-events:none;z-index:9}
 .toast.show{opacity:1;transform:none}
+.cal{display:grid;gap:10px;margin-top:6px}
+.cal p{margin:0;color:var(--mute);font-size:15px}
+.cal .row{margin-top:0}
+.done{display:grid;gap:12px;padding-top:6px}
+.done h2{margin:0;font-size:30px;line-height:1.1}
+.done .sum{background:var(--sand);border-radius:14px;padding:12px 14px;margin:0}
+.adm a{background:#fff;color:#a8391b;border-radius:999px;padding:8px 16px;min-height:40px;font-weight:700;text-decoration:none;display:inline-flex;align-items:center}
 .steam{animation:rise 3.2s ease-in-out infinite}
 .steam:nth-child(2){animation-delay:.8s}.steam:nth-child(3){animation-delay:1.6s}
 @keyframes rise{0%,100%{opacity:.25;transform:translateY(2px)}50%{opacity:.85;transform:translateY(-2px)}}
@@ -129,7 +136,7 @@ body.fm .band,body.fm .main,body.fm .demo{display:none!important}
   </div>
   <div class="info" id="info"></div>
   <div class="prog" id="prog"></div>
-  <div class="adm" id="adm" hidden><span>מצב ניהול: אפשר לערוך ולהסיר כל שיבוץ.</span><button type="button" id="setBtn">הגדרות הלוח</button></div>
+  <div class="adm" id="adm" hidden><span>מצב ניהול: אפשר לערוך ולהסיר כל שיבוץ.</span><button type="button" id="setBtn">הגדרות הלוח</button><a id="rem" target="_blank" rel="noopener" hidden></a></div>
  </div>
 </header>
 <main class="main in">
@@ -159,7 +166,18 @@ body.fm .band,body.fm .main,body.fm .demo{display:none!important}
   <p class="err" id="ferr" role="alert"></p>
   <div class="row"><button type="submit" class="btn" id="fs">לשבץ אותי</button><button type="button" class="btn ghost" id="fc">ביטול</button></div>
   <button type="button" class="del" id="fx" hidden>להסיר את השיבוץ</button>
+  <div class="cal" id="fcal" hidden><p>להוסיף ליומן בטלפון, עם תזכורת יום לפני:</p><div class="row" id="fcalb"></div></div>
  </form>
+</section>
+
+<section class="fview" id="done" hidden aria-labelledby="dn">
+ <button type="button" class="back" id="db">→ חזרה ללוח</button>
+ <div class="done">
+  <h2 id="dn">תודה רבה!</h2>
+  <p class="sum" id="dsum"></p>
+  <div class="cal"><p>כדי שלא תשכחו, אפשר להוסיף את זה ליומן בטלפון, עם תזכורת יום לפני ועוד אחת שעתיים לפני:</p><div class="row" id="dcal"></div></div>
+  <div class="row"><button type="button" class="btn ghost" id="dback">חזרה ללוח</button></div>
+ </div>
 </section>
 
 <section class="fview" id="sdlg" hidden aria-labelledby="st">
@@ -271,8 +289,36 @@ function render() {
   const url = location.origin + location.pathname;
   $('share').href = 'https://wa.me/?text=' + encodeURIComponent((B.title || 'לוח ארוחות ליולדת') + '\nבוחרים יום וארוחה וכותבים מה מביאים:\n' + url);
   $('adm').hidden = !isAdmin;
+  const nxt = days.find(s => s > today && slotsFor(s).length);
+  $('rem').hidden = !(isAdmin && nxt);
+  if (isAdmin && nxt) {
+    const lab = (nxt === addDays(today, 1) ? 'מחר, ' : '') + 'יום ' + DAYN[wday(nxt)] + ' ' + short(nxt);
+    const list = slotsFor(nxt).map(k => meals[nxt + '_' + k]).filter(Boolean);
+    const where = [B.addr, B.ent].filter(Boolean).join(', ');
+    const txt = list.length ? `תזכורת לארוחות של ${lab}:\n` + list.map(m => `• ${SLOTS[m.slot]}: ${m.name}, ${m.dish} (מגיעים ${whenTxt(m)})`).join('\n') + (where ? `\n\nהכתובת: ${where}` : '') + '\nתודה רבה!' : `ל${lab} עוד אין ארוחה. מי יכול/ה להביא? נרשמים כאן:\n${url}`;
+    $('rem').href = 'https://wa.me/?text=' + encodeURIComponent(txt);
+    $('rem').textContent = 'תזכורת בוואטסאפ ל' + lab.replace('מחר, ', '');
+  }
 }
 
+const TIMES = {'בוקר':'09:00','צהריים':'12:00','אחר הצהריים':'15:00','ערב':'18:00'};
+const pageUrl = () => location.origin + location.pathname;
+function calInfo(m) {
+  const t = /^\d\d:\d\d$/.test(m.hour || '') ? m.hour : (TIMES[m.when] || '12:00');
+  const [h, mi] = t.split(':').map(Number), d = String(m.day).replace(/-/g, '');
+  return {st: d + 'T' + pad(h) + pad(mi) + '00', en: d + 'T' + pad(Math.min(h + 1, 23)) + pad(mi) + '00',
+    title: 'מביאים ארוחה ליולדת: ' + m.dish,
+    loc: [board && board.addr, board && board.ent].filter(Boolean).join(', '),
+    desc: (SLOTS[m.slot] || '') + ' · מגיעים ' + whenTxt(m) + '\nהלוח: ' + pageUrl()};
+}
+function calLinks(m) {
+  const c = calInfo(m), e = s => String(s).replace(/\\/g, '\\\\').replace(/\n/g, '\\n').replace(/[,;]/g, x => '\\' + x);
+  const n = new Date(), stamp = n.getUTCFullYear() + pad(n.getUTCMonth()+1) + pad(n.getUTCDate()) + 'T' + pad(n.getUTCHours()) + pad(n.getUTCMinutes()) + '00Z';
+  const alarm = tr => ['BEGIN:VALARM','ACTION:DISPLAY','DESCRIPTION:' + e(c.title),'TRIGGER:' + tr,'END:VALARM'];
+  const ics = ['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//arochot//HE','CALSCALE:GREGORIAN','METHOD:PUBLISH','BEGIN:VEVENT','UID:' + m.day + '-' + m.slot + '-' + String(m.owner).slice(0,12) + '@arochot','DTSTAMP:' + stamp,'DTSTART:' + c.st,'DTEND:' + c.en,'SUMMARY:' + e(c.title),'LOCATION:' + e(c.loc),'DESCRIPTION:' + e(c.desc), ...alarm('-P1D'), ...alarm('-PT2H'),'END:VEVENT','END:VCALENDAR'].join('\r\n');
+  const g = 'https://calendar.google.com/calendar/render?action=TEMPLATE&text=' + encodeURIComponent(c.title) + '&dates=' + c.st + '/' + c.en + '&ctz=Asia/Jerusalem&location=' + encodeURIComponent(c.loc) + '&details=' + encodeURIComponent(c.desc);
+  return `<a class="btn" href="${esc('data:text/calendar;charset=utf-8,' + encodeURIComponent(ics))}">יומן אייפון</a><a class="btn ghost" href="${esc(g)}" target="_blank" rel="noopener">יומן גוגל</a>`;
+}
 let cur = null, armed = false;
 function openSheet(id) {
   const [day, k] = id.split('_'); const m = meals[id];
@@ -289,6 +335,7 @@ function openSheet(id) {
   $('near').textContent = near.length ? 'בימים הסמוכים כבר מתוכנן: ' + near.map(x => `${meals[x].dish} (${DAYS[wday(meals[x].day)]})`).join(' · ') : '';
   $('fs').textContent = m ? 'שמירת השינויים' : 'לשבץ אותי';
   $('fx').hidden = !m; $('fx').textContent = 'להסיר את השיבוץ';
+  $('fcal').hidden = !m; $('fcalb').innerHTML = m ? calLinks(m) : '';
   $('ferr').textContent = '';
   showView('dlg');
 }
@@ -301,7 +348,10 @@ async function save(e) {
   const [day, k] = cur.split('_'), ex = meals[cur];
   const data = {name: name.slice(0,60), dish: dish.slice(0,200), when: w, hour: hour.slice(0,5), day, slot: k, owner: ex ? ex.owner : me, ts: Date.now()};
   $('fs').disabled = true;
-  try { await store.claim(cur, data); ls.set('mt_name', name); closeView(); toast(ex ? 'השינויים נשמרו' : 'נשמר. תודה רבה!'); }
+  try { await store.claim(cur, data); ls.set('mt_name', name);
+    $('dn').textContent = ex ? 'השינויים נשמרו' : 'תודה רבה! נרשמת';
+    $('dsum').textContent = `${DAYN[wday(day)]} ${short(day)} · ${SLOTS[k]}: ${data.dish}, מגיעים ${whenTxt(data)}`;
+    $('dcal').innerHTML = calLinks(data); showView('done'); }
   catch (err) { $('ferr').textContent = err && err.message === 'taken' ? 'מישהו נרשם לארוחה הזו ממש עכשיו. בחרו ארוחה אחרת.' : 'השמירה לא הצליחה. בדקו את החיבור ונסו שוב.'; }
   finally { $('fs').disabled = false; }
 }
@@ -333,11 +383,13 @@ $('sf').addEventListener('submit', saveSettings);
 $('sc').addEventListener('click', () => closeView());
 $('fb').addEventListener('click', () => closeView());
 $('sb').addEventListener('click', () => closeView());
+$('db').addEventListener('click', () => closeView());
+$('dback').addEventListener('click', () => closeView());
 let openV = null, savedY = 0;
 try { history.scrollRestoration = 'manual'; } catch (e) {}
 function showView(id) {
   if (!openV) savedY = window.scrollY;
-  ['dlg','sdlg'].forEach(v => $(v).hidden = v !== id);
+  ['dlg','sdlg','done'].forEach(v => $(v).hidden = v !== id);
   try { if (!(history.state && history.state.mt)) history.pushState({mt: 1}, ''); } catch (e) {}
   openV = id; document.body.classList.add('fm'); window.scrollTo(0, 0);
 }
