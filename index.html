@@ -52,7 +52,8 @@ h1{font-size:clamp(30px,6vw,46px);line-height:1.05;letter-spacing:-.02em;margin:
 .live{font-size:14px;color:var(--mute);display:flex;align-items:center;gap:8px;margin:0 0 6px}
 .live i{width:9px;height:9px;border-radius:50%;background:var(--mute);display:inline-block}
 .live.on i{background:var(--ok)}
-.day{padding:16px 0;border-bottom:1px solid var(--line)}
+.day{padding:16px 0;border-bottom:1px solid var(--line);transition:background .6s}
+.day.flash{background:var(--sand)}
 .dh{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 10px;margin-bottom:10px}
 .dh h3{margin:0;font-size:21px;font-weight:700}
 .dh .dt{font-weight:500}
@@ -242,8 +243,8 @@ function dayHtml(s, today) {
   const w = wday(s), h = heb(s), c = candle(s), past = s < today;
   const pills = (s === today ? '<span class="pill today">היום</span> ' : '') + (c ? `<span class="pill">חנוכה · נר ${ORD[c-1]} בערב</span>` : '');
   const head = `<div class="dh"><h3>${DAYN[w]}</h3><span class="dt">${short(s)}</span>${h ? `<span class="hd">${h.txt}</span>` : ''}${pills}</div>`;
-  if (w === 6) return `<div class="day shab">${head}<p class="closed">שבת, בלי משלוחים. שבת שלום.</p></div>`;
-  return `<div class="day">${head}<div class="slots">${slotsFor(s).map(k => slotHtml(s, k, past)).join('')}</div></div>`;
+  if (w === 6) return `<div class="day shab" id="d-${s}">${head}<p class="closed">שבת, בלי משלוחים. שבת שלום.</p></div>`;
+  return `<div class="day" id="d-${s}">${head}<div class="slots">${slotsFor(s).map(k => slotHtml(s, k, past)).join('')}</div></div>`;
 }
 function render() {
   if (DEMO || gotBoard) {
@@ -256,11 +257,13 @@ function render() {
   const wz = (B.waze && /^https:\/\//.test(B.waze)) ? B.waze : (B.addr ? 'https://waze.com/ul?q=' + encodeURIComponent(B.addr) + '&navigate=yes' : '');
   $('info').innerHTML = (B.addr ? `<div class="addr"><b>${esc(B.addr)}</b>${esc(B.ent || '')}</div>` : '') + (wz ? `<a class="waze" href="${esc(wz)}" target="_blank" rel="noopener"><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a7 7 0 0 0-7 7c0 5 7 13 7 13s7-8 7-13a7 7 0 0 0-7-7zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5z" fill="currentColor"/></svg>ניווט ב-Waze</a>` : '');
   $('notesCard').hidden = !B.notes; $('notes').textContent = B.notes || '';
-  const open = [], fut = []; let total = 0, taken = 0;
-  days.forEach(s => slotsFor(s).forEach(k => { total++; if (meals[s+'_'+k]) taken++; else if (s >= today) open.push(s+'_'+k); }));
-  const pct = total ? Math.round(taken / total * 100) : 0;
-  const nx = open[0];
-  $('prog').innerHTML = `<p>שובצו ${taken} מתוך ${total} ארוחות${total - taken ? ` · נשארו ${total - taken} פנויות` : ' · הכל מלא, תודה!'}</p><div class="bar"><i style="width:${pct}%"></i></div>` + (nx ? `<button type="button" class="next" data-id="${nx}">הפנויה הקרובה: יום ${DAYS[wday(nx.split('_')[0])]}, ${SLOTS[nx.split('_')[1]]}</button>` : '');
+  const up = days.filter(s => s >= today && slotsFor(s).length);
+  const freeD = up.filter(s => !slotsFor(s).some(k => meals[s+'_'+k])), cov = up.length - freeD.length;
+  const pct = up.length ? Math.round(cov / up.length * 100) : 100;
+  const nd = freeD[0];
+  const left = freeD.length === 1 ? 'נשאר יום אחד בלי ארוחה' : `נשארו ${freeD.length} ימים בלי ארוחה`;
+  const line = !up.length ? 'תקופת הלוח הסתיימה' : freeD.length ? `${left} · ${cov} מתוך ${up.length} הימים הקרובים כבר מכוסים` : `כל ${up.length} הימים הקרובים מכוסים, תודה!`;
+  $('prog').innerHTML = `<p>${line}</p><div class="bar"><i style="width:${pct}%"></i></div>` + (nd ? `<button type="button" class="next" data-day="${nd}">היום הפנוי הקרוב: ${nd === today ? 'היום' : 'יום ' + DAYS[wday(nd)]} ${short(nd)}</button>` : '');
   const pastDays = days.filter(s => s < today), nowDays = days.filter(s => s >= today);
   $('rota').innerHTML = (pastDays.length ? `<details class="past"><summary>ימים שעברו (${pastDays.length})</summary>${pastDays.map(s => dayHtml(s, today)).join('')}</details>` : '') + (nowDays.length ? nowDays.map(s => dayHtml(s, today)).join('') : '<p class="msg">תקופת הלוח הסתיימה. תודה לכל מי שהביא!</p>');
   const plan = Object.keys(meals).filter(id => meals[id] && meals[id].day >= today).sort();
@@ -321,7 +324,7 @@ function live(on, t) { $('live').className = 'live' + (on ? ' on' : ''); $('live
 async function sha(s) { const b = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(s)); return Array.from(new Uint8Array(b), x => x.toString(16).padStart(2,'0')).join(''); }
 async function checkAdmin() { if (!adminKey || !crypto.subtle) return; const h = await sha(adminKey); const was = isAdmin; isAdmin = board ? board.ah === h : false; if (was !== isAdmin) render(); }
 
-document.addEventListener('click', e => { const b = e.target.closest('[data-id]'); if (b && !b.disabled) openSheet(b.dataset.id); });
+document.addEventListener('click', e => { const nb = e.target.closest('[data-day]'); if (nb) { const el = $('d-' + nb.dataset.day); if (el) { el.scrollIntoView({behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth', block: 'start'}); el.classList.add('flash'); setTimeout(() => el.classList.remove('flash'), 1800); } return; } const b = e.target.closest('[data-id]'); if (b && !b.disabled) openSheet(b.dataset.id); });
 $('f').addEventListener('submit', save);
 $('fc').addEventListener('click', () => closeView());
 $('fx').addEventListener('click', del);
